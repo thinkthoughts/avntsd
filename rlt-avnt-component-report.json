@@ -1,0 +1,145 @@
+{
+  "schema": "rlt-avnt-component-differential/1",
+  "pin": "e29f929c7b0a7949401f5c41cb658eefb3dd10a2",
+  "component_blob": "2d433ace0ed9e341eee37c3be14218f5354cb797",
+  "component_sha256": "ec2bdabcde4471c36b4ff2f66adca977af01362557b6fa8129e72c6de108e229",
+  "harness_sha256": "f7b93b06ceab89bf878e968a28a426896be1a032812b59fe760e93db5136b811",
+  "started_at": "2026-12-23T19:14:14.856498+00:00",
+  "completed_at": "2026-12-23T19:14:31.742828+00:00",
+  "scope": "LP64 C++17 standard integer, character and bool types; component-only addition/subtraction, no frontend/IR/SMT/CLI claim",
+  "machine": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+  "gcc": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cases": 12482,
+  "type_pairs": 225,
+  "oracle_statuses": {
+    "NONE": 9562,
+    "SIGNED_UNDEFINED_BEHAVIOR": 1232,
+    "UNSIGNED_WRAP": 1688
+  },
+  "disagreements": 0,
+  "examples": [],
+  "mutations": [
+    {
+      "id": "signed-overflow-classification",
+      "disagreements": 1232,
+      "detected": true,
+      "example": {
+        "case": {
+          "id": 126,
+          "left_type": "bool",
+          "right_type": "int",
+          "left": "0",
+          "right": "-2147483648",
+          "op": "sub"
+        },
+        "oracle": "126\tint\t32\ttrue\tSIGNED_UNDEFINED_BEHAVIOR\t2147483648\t-",
+        "model": "126\tint\t32\ttrue\tNONE\t2147483648\t2147483648"
+      }
+    },
+    {
+      "id": "unsigned-wrap-value",
+      "disagreements": 1688,
+      "detected": true,
+      "example": {
+        "case": {
+          "id": 156,
+          "left_type": "bool",
+          "right_type": "unsigned int",
+          "left": "0",
+          "right": "1",
+          "op": "sub"
+        },
+        "oracle": "156\tunsigned int\t32\tfalse\tUNSIGNED_WRAP\t-1\t4294967295",
+        "model": "156\tunsigned int\t32\tfalse\tUNSIGNED_WRAP\t-1\t-1"
+      }
+    }
+  ],
+  "commands": [
+    [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "oracle.cpp",
+      "-o",
+      "oracle"
+    ],
+    [
+      "./oracle"
+    ],
+    [
+      "java",
+      "-m",
+      "jdk.compiler/com.sun.tools.javac.Main",
+      "-d",
+      "classes",
+      "CppIntegerModel.java",
+      "Driver.java"
+    ],
+    [
+      "java",
+      "-cp",
+      "classes",
+      "Driver"
+    ],
+    [
+      "java",
+      "-m",
+      "jdk.compiler/com.sun.tools.javac.Main",
+      "-d",
+      "classes",
+      "CppIntegerModel.java",
+      "Driver.java"
+    ],
+    [
+      "java",
+      "-cp",
+      "classes",
+      "Driver"
+    ],
+    [
+      "java",
+      "-m",
+      "jdk.compiler/com.sun.tools.javac.Main",
+      "-d",
+      "classes",
+      "CppIntegerModel.java",
+      "Driver.java"
+    ],
+    [
+      "java",
+      "-cp",
+      "classes",
+      "Driver"
+    ],
+    [
+      "java",
+      "-m",
+      "jdk.compiler/com.sun.tools.javac.Main",
+      "-d",
+      "classes",
+      "CppIntegerModel.java",
+      "Driver.java"
+    ],
+    [
+      "g++",
+      "--version"
+    ]
+  ],
+  "elapsed_seconds": 16.924,
+  "artifacts": {
+    "CppIntegerModel.java": "ec2bdabcde4471c36b4ff2f66adca977af01362557b6fa8129e72c6de108e229",
+    "Driver.java": "4151796bedc105890b2891f25f156bc74d22ebbdaf4bb8657f39b34c4cf343b3",
+    "cases.json": "95c0aa69be0d2ad1837f91e33b584b5d4bd06c5dc085e5f470c42edd5531570a",
+    "model.tsv": "f74337f026bdcac4be7f4315523ce9efec562a02fe2f73e4670ad262a8374667",
+    "oracle": "dc3f4942fcf40017a8f7f332edd6e862dd2253a8b1533ccf9b1f5720630a5f8f",
+    "oracle.cpp": "fe75d3cbed2b8e1322c5ed171176a7c852cb0bf090cbe24c84ef692fcfe90a1d",
+    "oracle.tsv": "f74337f026bdcac4be7f4315523ce9efec562a02fe2f73e4670ad262a8374667",
+    "signed-overflow-classification.tsv": "b2488622db5034d57faee4c23f524e410da71b06e10d26dab7f356dc179dea6e",
+    "unsigned-wrap-value.tsv": "4da9de743ea9e3438ad2b10758ee5949b5b5d547c54833c7be4db67d4c162f7a"
+  },
+  "status": "PASS"
+}
