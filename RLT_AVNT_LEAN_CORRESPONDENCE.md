@@ -42,7 +42,49 @@ python3 rlt-avnt-lean-check.py /path/to/sealed-001b.tar.gz /path/to/new-output \
   elan run leanprover/lean4:v4.21.0 lean
 ```
 
-The output directory must not already exist. The harness emits Lean source, compiled positive module, console logs, command records, 33-row wire-to-proof map, translation map, false-equality control source and result/axiom inventory. A missing theorem, unexpected axiom, unrecognized operator, differing archive hash, positive proof failure, or missing counterexample diagnostic prevents PASS. The parser and envelope controls and helper syntax have been checked locally; full Lean compilation and sealed archive import are pending on the VPS.
+The output directory must not already exist. The harness emits Lean source, compiled positive module, console logs, command records, 33-row wire-to-proof map, translation map, false-equality control source and result/axiom inventory. A missing theorem, unexpected axiom, unrecognized operator, differing archive hash, positive proof failure, or missing counterexample diagnostic prevents PASS. The parser and envelope controls and helper syntax have been checked locally. The completed VPS execution and seal are recorded below.
+
+### Sealed VPS acceptance — 23 December 2026
+
+The VPS completed the registered harness under Lean 4.21.0 (release commit `6741444a63ee`) with exit 0 and no Z3 invocation. The supplied terminal transcript records:
+
+| Check | Result |
+|---|---:|
+| Sealed 001B archive and both inventories | Verified by harness |
+| Captured queries mapped to Lean | 33/33 |
+| Distinct actual/reference equivalences | 18/18 |
+| Independent reference translation equalities | 10/10 |
+| Concrete mutation witness theorems | 3/3 |
+| Deliberately false universal equalities rejected with counterexample diagnostics | 3/3 |
+| Translation and envelope controls rejected | 10/10 |
+| Named theorem axiom audits | 31/31 |
+| Generated artifact hash inventory | Verified |
+
+All seven successful precondition queries missing from avntSD's emitted report were included in the 33-query coverage. The deduplicated theorem count is 18 for actual/reference equivalences, not 33 distinct equivalence theorems.
+
+### Actual axiom distribution
+
+| Axiom profile | Theorems |
+|---|---:|
+| `Classical.choice`, `Lean.ofReduceBool`, `Quot.sound`, `propext` | 17 |
+| `propext` only | 11 |
+| No axioms reported | 3 |
+| Total | 31 |
+
+The audit explicitly establishes that 17 proofs depend on compiled reduction and the listed logical axioms. The supplied aggregate is not a per-theorem classification; that detail is retained in the VPS report. None of the 31 exceeded the registered axiom allowance. This is not a claim of compiler-independent or axiom-free verification of all predicates.
+
+### Evidence provenance
+
+- 001C research candidate: `437577f69f321b724eac7e648f2315ad05c10b85`
+- Harness SHA-256 reported by the run: `3e1152bb16ccc263a1fcee44dee3cf1e1f2b1f61d9e886325d9f1b1c48420a83`
+- Lean: 4.21.0, x86_64-unknown-linux-gnu, release commit `6741444a63ee`
+- Input seal: `bac8f5a5f04a8d8e239554fb176c3a9c77439cf9faa5afdf981b1c250cdacccc`
+- Output seal: `rlt-avnt-001c-acceptance-20261223T195603Z.tar.gz`
+- Output archive SHA-256 reported by VPS: `8682d15fd2872feb7de4295cc729fa12ca178d65fbda7989d8eb39a4cbe4c5c9`
+
+The sealing transcript verifies the produced report's artifact inventory and the aggregate SHA-256 manifest. The VPS archive retains the generated Lean source, compiled object, complete axiom inventory, query-to-proof map, control results and command logs. Its bytes have not yet been imported into this repository; this record is grounded in the supplied VPS execution and seal transcript. Separate kernel replay, mechanical verification of the translator and RLT-RV reconciliation remain distinct future steps.
+
+**Disposition:** RLT-AVNT-001C acceptance PASS for the registered bounded predicates. This complements the positive 001A arithmetic result and 001B semantic correspondence result. The separate 001B-F01 finding concerns incomplete query reporting, not an incorrect verdict. Upstream code remains unchanged; collaboration or author acceptance is not implied.
 
 ## References
 
