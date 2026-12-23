@@ -14,9 +14,13 @@
       "LICENSE",
       "LICENSE_STATUS.md",
       "README.md",
+      "RLT_AVNT_COMPONENT_EVIDENCE.md",
       "SECURITY.md",
       "avntsd.cdx.json",
-      "pom.xml"
+      "pom.xml",
+      "rlt-avnt-component-evidence.tar.gz.b64",
+      "rlt-avnt-component-report.json",
+      "rlt-avnt-integer-oracle.py"
     ],
     "directories": [
       ".github",
@@ -76,7 +80,8 @@
     "docs/reference/VULNERABILITY_EVIDENCE.md",
     "docs/README.md",
     "docs/architecture/LAYERING.md",
-    "docs/architecture/EXTENSION_POINTS.md"
+    "docs/architecture/EXTENSION_POINTS.md",
+    "RLT_AVNT_COMPONENT_EVIDENCE.md"
   ],
   "cli_commands": [
     "analyze",
