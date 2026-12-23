@@ -273,8 +273,18 @@ def run_case(root,out,case,z3,wrapper,base_raw=None):
     require(f["status"]==case["verdict"] and f["classification"]==case["classification"] and
             f["ruleId"]=="Correspondence" and f["function"]=="f","verdict or identity mismatch")
     require(f["ruleSha256"]==digest(rule),"rule digest mismatch")
-    require(f["irSha256"]==digest(archived),"inspect/verify AVIR digest mismatch")
-    raw=json.loads(archived.read_text())
+    # Separate JVM invocations can serialize map keys in a different order.
+    # Compare decoded AVIR, then bind the report to the actual verification bytes.
+    actual_ip=Path(f["irPath"])
+    if not actual_ip.is_absolute():
+        actual_ip=root/actual_ip
+    require(actual_ip.is_file(),"missing actual verification AVIR")
+    verified=d/"verified.avir.json"
+    shutil.copyfile(actual_ip,verified)
+    require(json.loads(verified.read_text())==json.loads(archived.read_text()),
+            "inspect/verify normalized AVIR differs")
+    require(f["irSha256"]==digest(verified),"verification AVIR digest mismatch")
+    raw=json.loads(verified.read_text())
     require(f["sourceSha256"]==digest(Path(raw["source"])),"source digest mismatch")
     if case["verdict"]=="VERIFIED":
         require(f["explorationComplete"] and f["pathsChecked"]==len(paths),"incomplete purported verification")
@@ -313,7 +323,7 @@ def run_case(root,out,case,z3,wrapper,base_raw=None):
         checks.append(row)
     return dict(id=case["id"],status="PASS",verdict=f["status"],classification=f["classification"],
                 wire_queries=len(files),reported_queries=len(findings),omitted_successful_when=omitted,
-                checks=checks,ir_sha256=digest(archived),source_sha256=f["sourceSha256"]),archived
+                checks=checks,inspected_ir_sha256=digest(archived),ir_sha256=digest(verified),source_sha256=f["sourceSha256"]),archived
 
 def unsupported(root,out,z3,wrapper):
     d,src,rule=setup_case(out,UNSUPPORTED)
