@@ -14,6 +14,7 @@
       "LICENSE",
       "LICENSE_STATUS.md",
       "README.md",
+      "RLT-AVNT-001-ROADMAP.md",
       "SECURITY.md",
       "avntsd.cdx.json",
       "pom.xml"
@@ -76,7 +77,8 @@
     "docs/reference/VULNERABILITY_EVIDENCE.md",
     "docs/README.md",
     "docs/architecture/LAYERING.md",
-    "docs/architecture/EXTENSION_POINTS.md"
+    "docs/architecture/EXTENSION_POINTS.md",
+    "RLT-AVNT-001-ROADMAP.md"
   ],
   "cli_commands": [
     "analyze",
