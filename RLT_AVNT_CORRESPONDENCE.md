@@ -50,7 +50,15 @@ Run from a clean independent pinned upstream checkout with Java 21, Clang, Z3 an
 python3 rlt-avnt-correspondence.py /path/to/pinned-avntsd /path/to/new-evidence-directory
 ```
 
-The harness preserves each command, stdout, stderr, exit code, source, rule, normalized AVIR, wire SMT, reported result, reformulated equivalent-predicate queries, mismatch witnesses, and a SHA-256 artifact inventory in the generated report. Failures are retained and subsequent cases are attempted. The registered candidate has been syntax-checked and its SMT envelope/status helpers exercised; the complete C++/Clang/Z3 run remains pending. The preceding [001A acceptance](RLT_AVNT_COMPONENT_EVIDENCE.md) provides the toolchain baseline but does not establish these additional correspondence claims.
+The harness preserves each command, stdout, stderr, exit code, source, rule, normalized AVIR, wire SMT, reported result, reformulated equivalent-predicate queries, mismatch witnesses, and a SHA-256 artifact inventory in the generated report. Failures are retained and subsequent cases are attempted. The registered candidate was syntax-checked and its SMT envelope/status helpers exercised. The first VPS run and R1 correction are recorded below; full R1 execution remains pending. The preceding [001A acceptance](RLT_AVNT_COMPONENT_EVIDENCE.md) provides the toolchain baseline but does not establish these additional correspondence claims.
+
+### First VPS trial and R1 research harness correction
+
+The first trial at research candidate `5c5430b58ab8611d8075307a49d0742729bbed19` reported 2 PASS and 8 FAIL. Seven cases stopped at the research harness's reported-path comparator. The IR mutation case then had no successful baseline AVIR to consume. The contradictory WHEN and unsupported division controls matched their expected dispositions.
+
+Reading the pinned upstream `SymbolicVerifier.walk` reveals that it records a path element as block ID plus `@L` plus the terminator line. Our first comparator built bare block IDs. R1 constructs the line-qualified path independently from AVIR, compares the complete label (including the source line), and prints both actual and expected strings on a future mismatch. The failed-case accounting is also corrected to retain the number of captured wire files and reported query records; omission classification is restricted to fully checked cases. The first trial's aggregate of one query reflected validated cases only, not total real solver traffic.
+
+No expected predicates, verdicts, registered mutation targets, upstream code or upstream tests were relaxed. This correction is to the research harness; it does not establish any new upstream defect or claim that all of the remaining checks will pass. Preserve the first trial's logs and run R1 in a new workspace at the same source and container pins.
 
 ## References
 
