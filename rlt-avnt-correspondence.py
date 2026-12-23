@@ -205,7 +205,7 @@ def verify_ir(raw, case):
         b=blocks[bid]
         require(not b["stmts"],"unexpected lowered statements")
         t=b["term"]
-        current=trace+[bid]
+        current=trace+[f"{bid}@L{t['line']}"]
         if t["kind"]=="return":
             paths.append(dict(path=" -> ".join(current),conditions=conditions,expression=normal(t["expr"])))
         elif t["kind"]=="goto":
@@ -310,7 +310,8 @@ def run_case(root,out,case,z3,wrapper,base_raw=None):
             require(shown["smt"]==smt and shown["status"].lower()==raw_answer and shown["phase"]==q["phase"],
                     f"report/wire correspondence mismatch {q['phase']}")
             if q["path"] is not None:
-                require(shown["path"]==paths[q["path"]]["path"],"reported path mismatch")
+                require(shown["path"]==paths[q["path"]]["path"],
+                        f"reported path mismatch: {shown['path']!r} vs {paths[q['path']]['path']!r}")
         actual=extract(smt)
         ans=equivalent(actual,q["predicate"],z3,d,f"equiv-{i}")
         require(ans=="unsat", f"predicate correspondence failed: {q['phase']} => {ans}")
@@ -369,7 +370,19 @@ def main():
                 if case["id"]==BASE["id"]:
                     base_raw=archived
         except Exception as exc:
-            result=dict(id=case["id"],status="FAIL",error=f"{type(exc).__name__}: {exc}")
+            # Retain captured counts even when a later assertion fails. Counts
+            # are not validated coverage for a failed case.
+            d=out/case["id"]
+            captured=len(list((d/"wire").glob("*.smt2")))
+            reported=0
+            try:
+                failed_report=json.loads((d/"verify.stdout").read_text())
+                reported=sum(len(f.get("solverQueries",[])) for f in failed_report.get("findings",[]))
+            except (OSError,ValueError,TypeError):
+                pass
+            result=dict(id=case["id"],status="FAIL",error=f"{type(exc).__name__}: {exc}",
+                        wire_queries=captured,reported_queries=reported,
+                        omitted_successful_when=None)
         results.append(result)
         print(result["id"],result["status"],result.get("error",result.get("verdict","")),flush=True)
         write_json(out/"results-partial.json",results)
@@ -378,7 +391,8 @@ def main():
         scope="Pinned small typed C++17 scalar cases; QF_BV equivalence checked with the same Z3 backend; not an independent kernel proof",
         wire_queries=sum(r.get("wire_queries",0) for r in results),
         reported_queries=sum(r.get("reported_queries",0) for r in results),
-        omitted_successful_when=sum(r.get("omitted_successful_when",0) for r in results),
+        omitted_successful_when=sum(r.get("omitted_successful_when") or 0 for r in results),
+        omission_count_scope="Validated PASS cases only; failed cases have unknown omission coverage",
         elapsed_seconds=round(time.time()-start,3),results=results,
         artifacts={str(p.relative_to(out)):digest(p) for p in sorted(out.rglob("*")) if p.is_file()})
     write_json(out/"report.json",report)
