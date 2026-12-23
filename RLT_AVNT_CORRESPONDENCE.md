@@ -50,7 +50,7 @@ Run from a clean independent pinned upstream checkout with Java 21, Clang, Z3 an
 python3 rlt-avnt-correspondence.py /path/to/pinned-avntsd /path/to/new-evidence-directory
 ```
 
-The harness preserves each command, stdout, stderr, exit code, source, rule, normalized AVIR, wire SMT, reported result, reformulated equivalent-predicate queries, mismatch witnesses, and a SHA-256 artifact inventory in the generated report. Failures are retained and subsequent cases are attempted. The registered candidate was syntax-checked and its SMT envelope/status helpers exercised. The first VPS run and R1 correction are recorded below; full R1 execution remains pending. The preceding [001A acceptance](RLT_AVNT_COMPONENT_EVIDENCE.md) provides the toolchain baseline but does not establish these additional correspondence claims.
+The harness preserves each command, stdout, stderr, exit code, source, rule, normalized AVIR, wire SMT, reported result, reformulated equivalent-predicate queries, mismatch witnesses, and a SHA-256 artifact inventory in the generated report. Failures are retained and subsequent cases are attempted. The registered candidate was syntax-checked and its SMT envelope/status helpers exercised. The first VPS run, R1 correction and sealed R1 acceptance are recorded below. The preceding [001A acceptance](RLT_AVNT_COMPONENT_EVIDENCE.md) provides the toolchain baseline but does not establish these additional correspondence claims.
 
 ### First VPS trial and R1 research harness correction
 
@@ -59,6 +59,36 @@ The first trial at research candidate `5c5430b58ab8611d8075307a49d0742729bbed19`
 Reading the pinned upstream `SymbolicVerifier.walk` reveals that it records a path element as block ID plus `@L` plus the terminator line. Our first comparator built bare block IDs. R1 constructs the line-qualified path independently from AVIR, compares the complete label (including the source line), and prints both actual and expected strings on a future mismatch. The failed-case accounting is also corrected to retain the number of captured wire files and reported query records; omission classification is restricted to fully checked cases. The first trial's aggregate of one query reflected validated cases only, not total real solver traffic.
 
 No expected predicates, verdicts, registered mutation targets, upstream code or upstream tests were relaxed. This correction is to the research harness; it does not establish any new upstream defect or claim that all of the remaining checks will pass. Preserve the first trial's logs and run R1 in a new workspace at the same source and container pins.
+
+### Sealed independent VPS acceptance — 23 December 2026
+
+R1 at research candidate `1a57bdf709c6200037e80688c179e5c065e5765d` completed with exit 0 on the VPS under the previously accepted non-networked R1 container image. The upstream source remained pinned and unchanged. The supplied terminal transcript documents the following verified assertions:
+
+| Check | Result |
+|---|---:|
+| Registered cases | 10/10 PASS |
+| Actual typed wire queries | 33 |
+| Captured query vs independently derived predicate XOR checks | 33 UNSAT |
+| Same-verdict source, rule and IR-only changes detected | 3/3 SAT against original predicate |
+| Query records in emitted reports | 26 |
+| Successful WHEN feasibility queries not included in the report | 7 |
+| Original and R1 artifact manifests | Checked |
+
+The first trial remains preserved (2 PASS, 8 FAIL); R1 corrected the research comparator without changing upstream code or any registered mathematical expectation.
+
+The seven successful WHEN feasibility checks were executed and their captured predicates matched the independent reference. Their absence from the emitted report is a reproduced evidence-completeness finding, designated **RLT-AVNT-001B-F01**. It does not establish an invalid VERIFIED result. A possible upstream follow-up would retain successful precondition feasibility records alongside the typed return-path query ledger and test report coverage against the real solver invocations. No product behavior change or upstream communication has been made.
+
+**VPS evidence provenance**
+
+- Upstream: `e29f929c7b0a7949401f5c41cb658eefb3dd10a2`
+- Research: `1a57bdf709c6200037e80688c179e5c065e5765d`
+- Container image: `sha256:4ac8402d61f4703782aff03448551c3aef938104548df5878bd2ef2cee568d8c`
+- VPS archive: `rlt-avnt-001b-acceptance-20261223T194707Z.tar.gz`
+- Reported archive SHA-256: `bac8f5a5f04a8d8e239554fb176c3a9c77439cf9faa5afdf981b1c250cdacccc`
+
+The archive remains on the VPS. The supplied sealing transcript verifies both generated report inventories and a new aggregate SHA-256 manifest, including the 33 equivalence checks and three mutation witnesses. The archive bytes have not been imported here; this is the reported VPS acceptance, not an independent archive-import or author acceptance claim.
+
+**Disposition:** RLT-AVNT-001B R1 PASS for the registered bounded study, with the separately reported F01 gap. The next proposed milestone is to translate the exact captured formula predicates into an independently checked Lean representation, treating SMT-to-Lean translation correspondence and proof acceptance as separate obligations. Z3 agreement alone does not certify that translation or the general analyzer.
 
 ## References
 
