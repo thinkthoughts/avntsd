@@ -1,0 +1,61 @@
+# RLT-AVNT-001B — Registered source, AVIR and SMT correspondence study
+
+## Purpose
+
+Extend avntSD's existing typed frontend and symbolic verification tests with an independently specified, bounded correspondence experiment. A correct solver verdict alone does not prove that the formula sent to it represents the source property. We appreciate the existing inspect interface, source/IR/rule digests, explicit query phases, bounded exploration and fail-closed behavior; the harness uses those interfaces without modifying production code.
+
+## Scope
+
+Pinned upstream source: `e29f929c7b0a7949401f5c41cb658eefb3dd10a2`. Explicit LP64 C++17 scalar subset: one 32-bit int or unsigned int parameter, single return expressions or one conditional, arithmetic by small constants, entry preconditions and return properties. The cases and expected predicates are registered in [the harness](rlt-avnt-correspondence.py). No claim of full language correspondence, universal analyzer soundness, performance, independent kernel verification, or security certification.
+
+## Specification
+
+Four separately visible checks are required:
+
+1. **Source to AVIR:** inspect the actual Clang-derived AVIR; check parameter and return types, reachable CFG paths and exact normalized operations against the registered synthetic source. Check source hash and compiler profile. For the IR-only mutation, retain the original source record and deliberately edit only the returned expression.
+2. **Representation to reported obligation:** wrap the real Z3 executable transparently, preserving every SMT-LIB input, output and exit code. Compare reported query phase, path, SMT bytes and status with the actual wire record. Compare source, rule and IR digests to the bytes used. Independently replay captured scripts.
+3. **Predicate correspondence:** derive a reference bit-vector predicate for each feasibility, signed-overflow and counterexample query directly from the registered source and property. Check satisfiability of the exclusive-or of the actual and reference assertions over all 2^32 possible parameter values. UNSAT means the two predicates coincide under the fixed-width model. This is stronger than agreement in the SAT/UNSAT label of each query. It is still conditional on the shared Z3 semantics.
+4. **Control behavior:** source, rule and IR-only mutations that preserve the same violation verdict must produce SAT when their actual counterexample predicate is compared with the original registered predicate; they must also agree with their own independently predicted changed predicate. Record a witness for each detected correspondence change.
+
+### Registered cases
+
+| Case | Expected avntSD outcome | Purpose |
+|---|---|---|
+| signed-verified | VERIFIED | Bounded signed increment and true return contract |
+| signed-violation | VIOLATION | Informative counterexample region, x in [4,8] |
+| source-mutant | VIOLATION | Change increment from one to two; counterexample region expands to [3,8] |
+| rule-mutant | VIOLATION | Change bound from four to five; counterexample region shrinks to [5,8] |
+| ir-mutant | VIOLATION | Change only AVIR increment; detect divergence despite original source hash and unchanged verdict |
+| signed-overflow | VIOLATION / CPP_UNDEFINED_BEHAVIOR | Overflow exactly at maximum signed int in the nonnegative domain |
+| unsigned-wrap | VIOLATION | Unsigned successor violates strict growth at maximum unsigned int only |
+| branch-verified | VERIFIED | Two distinct feasible paths and their respective obligations |
+| vacuous-when | INCONCLUSIVE | Contradictory entry condition must not produce a proof |
+| unsupported-division | Diagnostic rejection | Unsupported expression must not reach a successful solver result |
+
+The registration predicts 33 real typed solver invocations across the nine analyzable cases. The division case must be rejected without a solver invocation.
+
+### Report coverage observation
+
+The pinned typed verifier obtains a solver result for entry precondition feasibility before populating its return-path query list. Inspection of the code suggests a *successful* WHEN feasibility query can be absent from the final report even though it was executed. The harness records any such omission separately and confirms the real query from wire evidence. This is a candidate evidence-completeness diagnostic, not a finding that an invalid theorem was accepted. Unexpected missing queries, altered bytes or statuses, unsupported envelopes, solver unknown/timeouts, and SAT equivalence mismatches are failures. An omitted successful WHEN query is explicitly counted and cannot be described as fully reported coverage.
+
+## Limitations
+
+The external reference predicates are independently authored but checked by Z3, the same solver used by avntSD. The scope is selected, acyclic return properties. There is no native execution of C++ test functions or source vulnerability probe. The research harness is separate from avntSD's regression plan. The unsupported case is an existing declared boundary, not a proposed vulnerability. Controls mutate only synthetic source, rule or AVIR inputs.
+
+## Validation
+
+Run from a clean independent pinned upstream checkout with Java 21, Clang, Z3 and Python 3 installed. Use an isolated, non-root environment without network access when executing the analyzer. Output must not exist before the run:
+
+```sh
+python3 rlt-avnt-correspondence.py /path/to/pinned-avntsd /path/to/new-evidence-directory
+```
+
+The harness preserves each command, stdout, stderr, exit code, source, rule, normalized AVIR, wire SMT, reported result, reformulated equivalent-predicate queries, mismatch witnesses, and a SHA-256 artifact inventory in the generated report. Failures are retained and subsequent cases are attempted. The registered candidate has been syntax-checked and its SMT envelope/status helpers exercised; the complete C++/Clang/Z3 run remains pending. The preceding [001A acceptance](RLT_AVNT_COMPONENT_EVIDENCE.md) provides the toolchain baseline but does not establish these additional correspondence claims.
+
+## References
+
+- [IR format](docs/reference/IR_FORMAT.md)
+- [Rule language](docs/reference/RULE_LANGUAGE.md)
+- [Test strategy](docs/project/TEST_STRATEGY.md)
+- [Contribution guide](CONTRIBUTING.md)
+- [RLT research roadmap](https://github.com/thinkthoughts/avntsd/blob/rlt-avnt-001-roadmap/RLT-AVNT-001-ROADMAP.md)
