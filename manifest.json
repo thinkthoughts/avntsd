@@ -16,13 +16,15 @@
       "README.md",
       "RLT_AVNT_COMPONENT_EVIDENCE.md",
       "RLT_AVNT_CORRESPONDENCE.md",
+      "RLT_AVNT_LEAN_CORRESPONDENCE.md",
       "SECURITY.md",
       "avntsd.cdx.json",
       "pom.xml",
       "rlt-avnt-component-evidence.tar.gz.b64",
       "rlt-avnt-component-report.json",
       "rlt-avnt-correspondence.py",
-      "rlt-avnt-integer-oracle.py"
+      "rlt-avnt-integer-oracle.py",
+      "rlt-avnt-lean-check.py"
     ],
     "directories": [
       ".github",
@@ -84,7 +86,8 @@
     "docs/architecture/LAYERING.md",
     "docs/architecture/EXTENSION_POINTS.md",
     "RLT_AVNT_COMPONENT_EVIDENCE.md",
-    "RLT_AVNT_CORRESPONDENCE.md"
+    "RLT_AVNT_CORRESPONDENCE.md",
+    "RLT_AVNT_LEAN_CORRESPONDENCE.md"
   ],
   "cli_commands": [
     "analyze",
