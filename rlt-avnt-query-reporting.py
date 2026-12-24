@@ -189,6 +189,12 @@ def cli_differential(base, cand, out):
         f = d / f"z3-{mode}"; solvers[mode] = f; f.write_text(f'#!/bin/sh\n[ "${{1:-}}" = -version ] && {{ echo test; exit 0; }}\ncat >/dev/null\n{body}\n'); f.chmod(0o755)
     problems = []; restored = 0; runs = 0; findings = 0
     def clean(text): return re.sub(r'(timeMs=|"solverTimeMs"\s*:\s*)\d+', r"\g<1>0", text)
+    def canonical_ir(text, work):
+        """Check each reported AVIR digest against the file used, then replace it by an order-independent one."""
+        for p in sorted(work.rglob("*.avir.json")):
+            text = text.replace(sha(p), hashlib.sha256(json.dumps(json.loads(p.read_text()), sort_keys=True).encode()).hexdigest() + ":canonical")
+        need(not re.search(r'"irSha256"\s*:\s*"[0-9a-f]{64}"', text), "reported AVIR digest does not match the AVIR file used")
+        return text
     def strip(v):
         if isinstance(v, dict): return {k: strip(x) for k, x in v.items() if k != "solverQueries"}
         return [strip(x) for x in v] if isinstance(v, list) else v
@@ -208,7 +214,7 @@ def cli_differential(base, cand, out):
                     cmd = [root / "bin/avntsd", "verify", work, "--solver", solver, "--timeout-ms", "300" if mode == "timeout" else "5000", "--format", fmt, "--strict"]
                     if rule: cmd += ["--rules", work / Path(rule).name]
                     r = run(cmd, d / f"{index}-{mode}-{fmt}-{name}", base); runs += 1
-                    texts[name] = (r.returncode, clean(r.stdout.decode()), clean(r.stderr.decode()))
+                    texts[name] = (r.returncode, canonical_ir(clean(r.stdout.decode()), work), clean(r.stderr.decode()))
                 label = f"{example} {rule or ''} {mode} {fmt}"; (rc0, a, e0), (rc1, b, e1) = texts["baseline"], texts["candidate"]
                 if rc0 != rc1 or e0 != e1: problems.append(f"{label}: exit or stderr differs ({rc0}, {rc1})")
                 if fmt == "text":

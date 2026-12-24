@@ -71,6 +71,9 @@ The 34 paths include a satisfiable `WHEN`, an unsatisfiable `WHEN`, undecided `W
 
 - **A3.** Added after the first developer run, which passed D1 to D10 and then stopped with an exception in D11. The runner's time normalization wrote a value that is invalid JSON. It now writes `0`. A JVM banner line is also filtered from one diagnostic. Expected values and the implementation are unchanged, and the first run is kept in the evidence package.
 
+- **A4.** Added after the second developer run, where D11 failed. The one unexpected difference was `irSha256`. The frontend serializes AVIR map keys in an order that varies between JVM processes, so the original implementation also differs from itself; 001B recorded the same behavior. The runner now verifies each reported digest against the AVIR file that was used, then compares the decoded AVIR with sorted keys. The second run is kept.
+- **A5.** The first upstream regression runs of both commits failed the same six stages because `libz3`, which upstream CI installs as `libz3-dev`, was absent from the developer environment. It was installed and both commits were run again. The first runs are kept.
+
 Later amendments are to be appended here with their reason. Failed runs are to be kept.
 
 ## Limitations
