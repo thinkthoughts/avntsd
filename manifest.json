@@ -17,6 +17,7 @@
       "RLT_AVNT_COMPONENT_EVIDENCE.md",
       "RLT_AVNT_CORRESPONDENCE.md",
       "RLT_AVNT_LEAN_CORRESPONDENCE.md",
+      "RLT_AVNT_QUERY_REPORTING.md",
       "SECURITY.md",
       "avntsd.cdx.json",
       "pom.xml",
@@ -24,7 +25,9 @@
       "rlt-avnt-component-report.json",
       "rlt-avnt-correspondence.py",
       "rlt-avnt-integer-oracle.py",
-      "rlt-avnt-lean-check.py"
+      "rlt-avnt-lean-check.py",
+      "rlt-avnt-query-ledger-probe.java",
+      "rlt-avnt-query-reporting.py"
     ],
     "directories": [
       ".github",
