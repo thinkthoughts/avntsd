@@ -74,7 +74,29 @@ The 34 paths include a satisfiable `WHEN`, an unsatisfiable `WHEN`, undecided `W
 - **A4.** Added after the second developer run, where D11 failed. The one unexpected difference was `irSha256`. The frontend serializes AVIR map keys in an order that varies between JVM processes, so the original implementation also differs from itself; 001B recorded the same behavior. The runner now verifies each reported digest against the AVIR file that was used, then compares the decoded AVIR with sorted keys. The second run is kept.
 - **A5.** The first upstream regression runs of both commits failed the same six stages because `libz3`, which upstream CI installs as `libz3-dev`, was absent from the developer environment. It was installed and both commits were run again. The first runs are kept.
 
+- **A6.** The second upstream regression runs of both commits failed the same two native replay stages because the Clang sanitizer runtime, `libclang-rt-18-dev`, was absent. It was installed and both commits were run a third time. The second runs are kept.
+
 Later amendments are to be appended here with their reason. Failed runs are to be kept.
+
+## Developer results
+
+Developer execution on 24 December 2026, x86-64 Linux, OpenJDK 21.0.13.1, Clang 18.1.3, Z3 4.8.12, GCC 13.3.0, Valgrind 3.22.0. Independent acceptance is a separate step and has yet to run.
+
+- Candidate commit `bf70997e3e9b2603e1a37f7ccc368dfaa12ec7a1`, tree `cce5639a0bf3ab5fa2487c11f58bf9022acd6e00`. It is one commit on upstream `51723831c330b2b4d1d8ca600667e2aa2b88a7ec` and contains no research files.
+- Registration commit `2df832a6ef861ef3c3cc2f1bfe5cbb7da5411ce8` precedes it.
+
+| Check | Result |
+|---|---|
+| D1 to D11 | PASS on the third run, after amendments A3 and A4 |
+| Captured and reported queries | Original 33 and 26; candidate 33 and 33 |
+| Scripted return paths with a complete ledger | Original 10 of 34; candidate 34 of 34 |
+| Command-line differential | 72 runs, 36 JSON findings, 24 restored records, no other difference |
+| U1 | 49 of 49 stages PASS on the original and the candidate, on the third run, after amendments A5 and A6 |
+| U2 | Native build and tests, ASan/UBSan and Valgrind PASS on both |
+| L1 | NOT_RUN: Lean 4.21.0 and the sealed 001B archive were unavailable to the developer run |
+| Maven `verify` | NOT_RUN: plugins were unavailable offline |
+
+D4 shows that the candidate sends the same 33 queries as the original in this environment. The [acceptance procedure](RLT_AVNT_001D_ACCEPTANCE.md) compares them with the sealed 001B queries and repeats 001C.
 
 ## Limitations
 
