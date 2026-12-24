@@ -35,7 +35,6 @@
     ],
     "directories": [
       ".github",
-      "__pycache__",
       "benchmarks",
       "bin",
       "contracts",
