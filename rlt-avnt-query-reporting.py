@@ -188,7 +188,7 @@ def cli_differential(base, cand, out):
     for mode, body in {"unknown": "echo unknown", "timeout": "sleep 5"}.items():
         f = d / f"z3-{mode}"; solvers[mode] = f; f.write_text(f'#!/bin/sh\n[ "${{1:-}}" = -version ] && {{ echo test; exit 0; }}\ncat >/dev/null\n{body}\n'); f.chmod(0o755)
     problems = []; restored = 0; runs = 0; findings = 0
-    def clean(text): return re.sub(r'(timeMs=|"solverTimeMs"\s*:\s*)\d+', r"\g<1>T", text)
+    def clean(text): return re.sub(r'(timeMs=|"solverTimeMs"\s*:\s*)\d+', r"\g<1>0", text)
     def strip(v):
         if isinstance(v, dict): return {k: strip(x) for k, x in v.items() if k != "solverQueries"}
         return [strip(x) for x in v] if isinstance(v, list) else v
@@ -262,7 +262,7 @@ def main():
     ic = implementation_controls(a.candidate, a.out); check("D9-faulty-implementations-detected", all(v["probe_problems"] and v["upstream_contract_rc"] for v in ic.values()), ic)
     old = contract(a.baseline, a.out, "original", a.baseline / "build/classes", a.candidate / CONTRACT)
     new = contract(a.candidate, a.out, "candidate", a.candidate / "build/classes", a.candidate / CONTRACT)
-    check("D10-regression-test-fails-before-passes-after", old.returncode != 0 and new.returncode == 0, dict(original_rc=old.returncode, original_error=old.stderr.decode().strip().splitlines()[:3], candidate_rc=new.returncode))
+    check("D10-regression-test-fails-before-passes-after", old.returncode != 0 and new.returncode == 0, dict(original_rc=old.returncode, original_error=[l for l in old.stderr.decode().splitlines() if not l.startswith("Picked up")][:2], candidate_rc=new.returncode))
     c = cli_differential(a.baseline, a.candidate, a.out); check("D11-cli-json-sarif-text-differential", not c["problems"] and c["findings"] > 0, c)
     ok = all(x["status"] == "PASS" for x in checks)
     dump(a.out / "report.json", dict(schema="rlt-avnt-001d-report/1", status="PASS" if ok else "FAIL", pins=pins, harness_sha256=HARNESS_SHA256, runner_sha256=sha(__file__),

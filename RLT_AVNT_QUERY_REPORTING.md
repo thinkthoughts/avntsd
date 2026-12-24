@@ -69,6 +69,8 @@ The 34 paths include a satisfiable `WHEN`, an unsatisfiable `WHEN`, undecided `W
 - **A1.** The 001B harness checks for the original commit. The runner loads that file unmodified, verifies its SHA-256 `1fcb3dce9f4c46f2ad3770d79b1b5b67791c93d2ed15bab15dae13e802c0ea2c`, and replaces only its `PIN` value in memory with the commit under test. Predicates, verdicts and comparisons stay as registered in 001B.
 - **A2.** The 001B harness tolerates one absent successful `WHEN` record per case. The runner adds the strict comparison of D3.
 
+- **A3.** Added after the first developer run, which passed D1 to D10 and then stopped with an exception in D11. The runner's time normalization wrote a value that is invalid JSON. It now writes `0`. A JVM banner line is also filtered from one diagnostic. Expected values and the implementation are unchanged, and the first run is kept in the evidence package.
+
 Later amendments are to be appended here with their reason. Failed runs are to be kept.
 
 ## Limitations
