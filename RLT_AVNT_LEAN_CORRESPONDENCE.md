@@ -92,3 +92,13 @@ The sealing transcript verifies the produced report's artifact inventory and the
 - [RLT-AVNT-001B correspondence](RLT_AVNT_CORRESPONDENCE.md)
 - [Lean 4.21.0 BitVec definitions](https://github.com/leanprover/lean4/blob/v4.21.0/src/Init/Data/BitVec/Basic.lean)
 - [Lean 4.21.0 normalization](https://github.com/leanprover/lean4/blob/v4.21.0/src/Std/Tactic/BVDecide/Normalize/BitVec.lean)
+
+## Public evidence addendum — 2026-12-27
+
+The original sealed archive is now available in the fork's [RLT-AVNT-001 evidence v1 release](https://github.com/thinkthoughts/avntsd/releases/tag/rlt-avnt-001-evidence-v1). This supersedes the earlier availability statement without changing the historical acceptance results or the original sealed bytes.
+
+- [Download rlt-avnt-001c-acceptance-20261223T195603Z.tar.gz](https://github.com/thinkthoughts/avntsd/releases/download/rlt-avnt-001-evidence-v1/rlt-avnt-001c-acceptance-20261223T195603Z.tar.gz)
+- SHA-256: `8682d15fd2872feb7de4295cc729fa12ca178d65fbda7989d8eb39a4cbe4c5c9`
+- [Release checksums](https://github.com/thinkthoughts/avntsd/releases/download/rlt-avnt-001-evidence-v1/SHA256SUMS)
+
+Dan Hawkley's VPS publication transcript reports `PUBLIC ASSETS VERIFIED`: anonymous downloads matched both original archive digests and all internal manifests. This establishes public availability and byte integrity, not a new execution or blanket verification of the analyzer.
