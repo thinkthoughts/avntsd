@@ -50,3 +50,7 @@ The VPS publication transcript reports successful anonymous downloads, matching 
 ## Contribution scope
 
 One focused upstream contribution is recommended, encompassing successful and undecided WHEN queries and early-return/late-encoding-rejection ledger retention. Verdicts and solver inputs remain unchanged in the registered study; no general analyzer soundness or performance claim is made. Timing and status compatibility questions are deferred to the maintainer. The upstream-ready code commit excludes RLT research files; upstream submission remains subject to Dan's approval.
+
+## Upstream merge addendum — 2026-12-27
+
+GitHub confirms [PR #10](https://github.com/ayoubissa344-ship-it/avntsd/pull/10) was merged at 18:09:23 UTC on December 27, 2026. Merge commit: [`9a22e8f8a13d3cb603d5ff8df49e361b7b964c5d`](https://github.com/ayoubissa344-ship-it/avntsd/commit/9a22e8f8a13d3cb603d5ff8df49e361b7b964c5d). The GitHub commit comparison from accepted candidate `bf70997e3e9b2603e1a37f7ccc368dfaa12ec7a1` to the merge commit lists zero changed files. This records upstream incorporation and file-level comparison, not an independent post-merge execution. The prior R3 acceptance and seals remain unchanged; exact merged-revision replay is pending.
