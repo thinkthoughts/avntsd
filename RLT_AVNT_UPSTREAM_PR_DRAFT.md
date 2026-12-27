@@ -36,7 +36,7 @@ This is a reporting-completeness issue. All 33 predicates matched independently 
 - a late encoding rejection, which dropped every earlier query;
 - two untyped early returns.
 
-Verdicts, classifications, SMT text, solver calls, paths, locations and all other report fields are unchanged. JSON and SARIF keep their structure; `solverQueries` can contain more entries.
+In the registered differential study, verdicts, classifications, SMT text, solver calls, paths, locations and other result fields were unchanged. JSON and SARIF keep their structure; `solverQueries` can contain more entries.
 
 ## Evidence
 
@@ -49,9 +49,15 @@ Verdicts, classifications, SMT text, solver calls, paths, locations and all othe
 
     sh scripts/test-extension-points.sh
 
-Replay material and the registered criteria: https://github.com/thinkthoughts/avntsd/tree/rlt-avnt-001d-query-reporting
+Independent VPS replay (001D-R3) passed all 11 registered controls, all 19 upstream check groups (49 regression-plan steps), and the Lean correspondence replay. The candidate reported all 33 captured queries; the solver inputs matched the sealed 001B inputs byte for byte. The Docker image was rebuilt from the recorded Ubuntu base because the original image was unavailable; the environment change is documented. This is bounded verification evidence, not a general soundness or performance claim.
 
-`mvn verify` was not run locally; CI covers it.
+- [Public 001B and 001C evidence archives](https://github.com/thinkthoughts/avntsd/releases/tag/rlt-avnt-001-evidence-v1) (anonymous downloads, sealed digests and internal manifests verified).
+- [001D-R3 acceptance record](https://github.com/thinkthoughts/avntsd/blob/986a840e196b3607fa1e74cd65b76ae5ead84083/RLT_AVNT_001D_ACCEPTANCE_R3.md).
+- [Registered research and replay material](https://github.com/thinkthoughts/avntsd/tree/rlt-avnt-001d-query-reporting).
+
+Claude assisted implementation and developer testing; ChatGPT separately reviewed the candidate and evidence. Dan Hawkley executed the independent VPS acceptance with pinned tools. The checks, not AI assertions, supply the reported results.
+
+`mvn verify` was not run locally; Maven CI remains a separate check.
 
 ## Notes for reviewers
 
