@@ -1,6 +1,10 @@
 # RLT-AVNT-001D — Upstream pull request draft
 
-## Purpose
+## Upstream merge addendum — 2026-12-27
+
+GitHub confirms [PR #10](https://github.com/ayoubissa344-ship-it/avntsd/pull/10) was merged at 18:09:23 UTC on December 27, 2026. Merge commit: [`9a22e8f8a13d3cb603d5ff8df49e361b7b964c5d`](https://github.com/ayoubissa344-ship-it/avntsd/commit/9a22e8f8a13d3cb603d5ff8df49e361b7b964c5d). The GitHub commit comparison from accepted candidate `bf70997e3e9b2603e1a37f7ccc368dfaa12ec7a1` to the merge commit lists zero changed files. This records upstream incorporation and file-level comparison, not an independent post-merge execution. The prior R3 acceptance and seals remain unchanged; exact merged-revision replay is pending.
+
+## Original draft purpose (historical)
 
 Hold the proposed pull request text for Ayoub Issa's review. The pull request stays unopened until Dan approves the independently verified candidate.
 
