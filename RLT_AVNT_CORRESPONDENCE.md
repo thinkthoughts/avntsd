@@ -97,3 +97,13 @@ The archive remains on the VPS. The supplied sealing transcript verifies both ge
 - [Test strategy](docs/project/TEST_STRATEGY.md)
 - [Contribution guide](CONTRIBUTING.md)
 - [RLT research roadmap](https://github.com/thinkthoughts/avntsd/blob/rlt-avnt-001-roadmap/RLT-AVNT-001-ROADMAP.md)
+
+## Public evidence addendum — 2026-12-27
+
+The original sealed archive is now available in the fork's [RLT-AVNT-001 evidence v1 release](https://github.com/thinkthoughts/avntsd/releases/tag/rlt-avnt-001-evidence-v1). This supersedes the earlier availability statement without changing the historical acceptance results or the original sealed bytes.
+
+- [Download rlt-avnt-001b-acceptance-20261223T194707Z.tar.gz](https://github.com/thinkthoughts/avntsd/releases/download/rlt-avnt-001-evidence-v1/rlt-avnt-001b-acceptance-20261223T194707Z.tar.gz)
+- SHA-256: `bac8f5a5f04a8d8e239554fb176c3a9c77439cf9faa5afdf981b1c250cdacccc`
+- [Release checksums](https://github.com/thinkthoughts/avntsd/releases/download/rlt-avnt-001-evidence-v1/SHA256SUMS)
+
+Dan Hawkley's VPS publication transcript reports `PUBLIC ASSETS VERIFIED`: anonymous downloads matched both original archive digests and all internal manifests. This establishes public availability and byte integrity, not a new execution or blanket verification of the analyzer.
